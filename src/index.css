@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Rethink+Sans:wght@400;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Rethink Sans", sans-serif;
+  --color-primary: #D2FC31;
+  --color-dark-blue: #111111;
+  --color-dark-contrast: #111111;
+  --color-text-primary: #111111;
+  --color-text-secondary: #64748b;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-white text-text-primary transition-colors duration-300;
+  }
+  
+  .dark body {
+    @apply bg-[#111111] text-white;
+  }
+
+  .dark .bg-white {
+    @apply bg-white/5;
+  }
+
+  .dark .border-slate-100, .dark .border-slate-200 {
+    @apply border-white/10;
+  }
+
+  .dark .text-dark-contrast, .dark .text-text-primary {
+    @apply text-white;
+  }
+
+  .dark .text-text-secondary {
+    @apply text-slate-300;
+  }
+
+  .dark .bg-slate-50 {
+    @apply bg-white/5;
+  }
+
+  .dark .hover\:bg-slate-50:hover {
+    @apply hover:bg-white/10;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-extrabold;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
